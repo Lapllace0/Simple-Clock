@@ -1,0 +1,267 @@
+<html>
+
+<head>
+    <title></title>
+</head>
+
+<style>
+    body {
+        margin: 0;
+        background-image: url(bg.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    #clock {
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background-color: transparent;
+        border: 20px solid black;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+    }
+
+    #numbers {
+        display: flex;
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        width: 400px;
+        height: 400px;
+        /* border: 1px solid white; */
+    }
+
+    #c3 {
+        position: absolute;
+        z-index: 1;
+        width: 30px;
+        height: 18px;
+        background-color: black;
+        transform: translateX(190px);
+    }
+
+    #c6 {
+        width: 30px;
+        height: 18px;
+        background-color: black;
+        transform: translateY(190px) rotate(90deg);
+        position: absolute;
+        z-index: 2;
+    }
+
+    #c9 {
+        width: 30px;
+        height: 18px;
+        background-color: black;
+        transform: translateX(-190px);
+        position: absolute;
+        z-index: 3;
+    }
+
+
+    #c12 {
+        width: 30px;
+        height: 18px;
+        background-color: black;
+        transform: translateY(-190px) rotate(90deg);
+        position: absolute;
+        z-index: 4;
+    }
+
+    #c1 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(98px, -170px) rotate(-60deg);
+    }
+
+    #c2 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(170px, -96px) rotate(-32deg);
+    }
+
+    #c4 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(169px, 98px) rotate(30deg);
+    }
+
+    #c5 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(96px, 170px) rotate(61deg);
+    }
+
+    #c7 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(-97px, 169px) rotate(122deg);
+    }
+    
+    #c8 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(-169px, 95px) rotate(-30deg);
+    }
+    
+    #c10 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(-168px, -98px) rotate(35deg);
+    }
+
+    #c11 {
+        position: absolute;
+        width: 20px;
+        height: 8px;
+        background-color: black;
+        transform: translate(-95px, -169px) rotate(61deg);
+    }
+    
+    /* MADE THE CLOCK FIRST, FOR SETTING WHERE THE BOX POSITION SHOULD BE */
+
+
+    #hours {
+        position: absolute;
+        width: 100px;
+        height: 10px;
+        background-color: white;
+        transition: cubic-bezier(0, 2.31, 0.31, 1.01) 0.5s
+    }
+
+    #minutes {
+        position: absolute;
+        width: 155px;
+        height: 10px;
+        background-color: rgb(102, 102, 252);
+        transition: cubic-bezier(0, 2.31, 0.31, 1.01) 0.5s
+    }
+
+    #seconds {
+        position: absolute;
+        width: 155px;
+        height: 10px;
+        background-color: red;
+        transition: cubic-bezier(0, 2.31, 0.31, 1.01) 0.4s;
+    }
+
+    #dot {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: black;
+        border-radius: 50%;
+        z-index: 10;
+    }
+</style>
+
+<body>
+    <div id="clock">
+        <div id="numbers">
+            <div id="c1"></div>
+            <div id="c2"></div>
+            <div id="c3"></div>
+            <div id="c4"></div>
+            <div id="c5"></div>
+            <div id="c6"></div>
+            <div id="c7"></div>
+            <div id="c8"></div>
+            <div id="c9"></div>
+            <div id="c10"></div>
+            <div id="c11"></div>
+            <div id="c12"></div>
+        </div>
+
+        <div id="dot"></div>
+        <div id="hours"></div>
+        <div id="minutes"></div>
+        <div id="seconds"></div>
+    </div>
+    <audio id="sTick" src="tick.mp3"></audio>
+    <audio id="sRain" src="rains.mp3"></audio>
+</body>
+
+<script>
+    const hours = document.getElementById('hours')
+    const minutes = document.getElementById('minutes')
+    const seconds = document.getElementById('seconds')
+
+    hours.style.transformOrigin = '0%'
+    minutes.style.transformOrigin = '0%'
+    seconds.style.transformOrigin = '0%'
+
+    
+    
+    function rSeconds() {
+        let sRains = document.getElementById('sRain')
+        sRains.play()
+        sRains.volume = 0.4
+        sRains.loop = true
+        const now = new Date();
+        const sec = now.getSeconds()
+        let sound = document.getElementById('sTick')
+        sound.play()
+        
+        const secondsDegree = ((sec / 60) * 360 - 90)
+        if (sec === 0) {
+            sound.currentTime = 0.05
+            seconds.style.transition = 'none'
+            seconds.style.transform = `translateX(50%) rotate(${secondsDegree}deg)`
+            setTimeout(() => {
+                seconds.style.transition = 'cubic-bezier(0, 2.31, 0.31, 1.01) 0.4s'
+            }, 50)
+        } else {
+            seconds.style.transform = `translateX(50%) rotate(${secondsDegree}deg)`
+            sound.play()
+            sound.currentTime = 0.05
+        }
+    }
+
+    function rMinutes() {
+        const now = new Date();
+        const min = now.getMinutes()
+        const minutesDegree = (((min / 60) * 360) - 90)
+        // console.log(min)
+        minutes.style.transform = `translateX(50%) rotate(${minutesDegree}deg)`
+
+    }
+
+    function rHours() {
+        const now = new Date();
+        const hour = now.getHours()
+        const hoursDegree = (((hour / 2) / 24) * 360 - 90)
+
+        hours.style.transform = `translateX(50%) rotate(${hoursDegree}deg)`
+
+    }
+
+    setInterval(rMinutes, 1000);
+    setInterval(rSeconds, 1000);
+    setInterval(rHours, 1000);
+
+</script>
+
+</html>
